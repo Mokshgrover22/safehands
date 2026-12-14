@@ -1,0 +1,26 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# Local config and runtime state
+.env
+.env.*
+!.env.example
+.safehands/
+*.db
+*.sqlite
+*.sqlite3
+*.jsonl
+safehands-mcp-inspector-catalog.json
+
+# Inspector dependencies and build output
+inspector-source/node_modules/
+inspector-source/**/dist/
+inspector-source/**/coverage/
+
+# Local Inspector launcher catalog
+safehands-mcp-inspector-catalog.json

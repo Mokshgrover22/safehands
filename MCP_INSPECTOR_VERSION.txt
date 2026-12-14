@@ -1,0 +1,7 @@
+MCP Inspector source included in this project
+
+Upstream repository: https://github.com/modelcontextprotocol/inspector
+Upstream release tag: 2.19.0
+Upstream commit: e2a07b2019bc885bc5a36b4a13eb3b37a0d87b0a
+
+The upstream LICENSE file is kept with the source. Local UI branding changes are limited to the top header and browser title; the server catalog and launch script connect the Inspector UI to SafeHands over stdio.
