@@ -80,6 +80,30 @@
 @media(max-width:700px){.story-intro{align-items:flex-start;flex-direction:column;gap:12px;margin-top:55px}.story-intro>p{max-width:500px}.story-scroll{grid-template-columns:1fr;gap:0;margin-bottom:55px}.story-visual-wrap{position:relative;top:auto;margin-bottom:5px}.story-visual{padding:16px 17px}.story-visual-title{font-size:24px;margin:14px 0 10px}.story-node{padding:7px}.story-wire{height:12px}.story-beat{min-height:0;padding:58px 4px;opacity:.7;transform:none}.story-beat:first-child{padding-top:36px}.story-beat.is-active{opacity:1}.story-beat h3{font-size:27px}.story-beat p{font-size:12px}.story-actions{gap:13px;flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.story-node,.story-wire,.story-beat{transition:none}.story-beat{transform:none}}
 
+
+/* Sticky nav and signature footer inspired by the reference site's framing. */
+.topbar{background:#eeeee6;color:#141611;border-color:#c9cbbf;box-shadow:0 7px 24px #0002;z-index:30}
+.brand{color:#11140f}
+.brand small{color:#6c7366}
+.nav button{position:relative;border-radius:0;color:#62685e;font:10px var(--mono);letter-spacing:.75px;text-transform:uppercase;padding:11px 13px}
+.nav button:hover,.nav button.active{background:transparent;color:#12150f}
+.nav button:after{content:'';position:absolute;left:13px;right:13px;bottom:3px;height:2px;background:var(--lime2);transform:scaleX(0);transform-origin:left;transition:transform .22s ease}
+.nav button:hover:after,.nav button.active:after{transform:scaleX(1)}
+.nav button:focus-visible,.iconbtn:focus-visible{outline:2px solid #68872d;outline-offset:3px}
+.topright .connection{color:#30372c}
+.topright .panel-meta{color:#596151}
+.iconbtn{background:#f7f7f0;border-color:#c7cabe;color:#283024}
+.iconbtn:hover{border-color:#788b55;background:#e4e9d7}
+.brand-footer{margin-top:28px;padding:24px 34px 15px;border-top:1px solid #343a2d;background:#090b09;overflow:hidden}
+.brand-footer-meta,.brand-footer-bottom{display:flex;justify-content:space-between;gap:18px;color:#818a78;font:9px var(--mono);letter-spacing:.75px;text-transform:uppercase}
+.brand-footer-meta{padding-bottom:14px;border-bottom:1px solid #282e25}
+.brand-footer-lockup{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(7px,1.8vw,22px);padding:17px 0 14px;overflow:hidden}
+.brand-footer-word{display:block;color:#eff1e9;font:500 clamp(42px,12.5vw,226px)/.84 var(--display);letter-spacing:-.085em;white-space:nowrap}
+.brand-footer-slash{color:var(--lime);font:italic 500 clamp(46px,13vw,220px)/.84 Georgia,'Times New Roman',serif}
+.brand-footer-bottom{padding-top:11px;border-top:1px solid #282e25;color:#7c8673}
+@media(max-width:700px){.topbar{backdrop-filter:blur(14px)}.nav button{font-size:9px;padding:8px 10px}.nav button:after{left:10px;right:10px}.brand-footer{padding:20px 16px 13px}.brand-footer-meta,.brand-footer-bottom{font-size:8px;letter-spacing:.4px}.brand-footer-lockup{gap:5px;padding:16px 0 12px}.brand-footer-word{font-size:clamp(40px,12vw,88px)}.brand-footer-slash{font-size:clamp(44px,13vw,94px)}}
+@media(prefers-reduced-motion:reduce){.nav button:after{transition:none}}
+
 </style>
 </head>
 <body>
@@ -118,7 +142,7 @@
 <section class="page" id="page-approvals"><div class="pagehead"><div><div class="eyebrow">HUMAN IN THE LOOP</div><h1>Approval queue</h1><p class="sub">Review file actions that need your permission. Each approval is one time and tied to the exact request.</p></div><button class="btn" data-goto="overview">← Overview</button></div><div class="panel"><div class="panel-head"><span class="panel-title">Waiting for your approval</span><span class="panel-meta" id="approval-total">0 REQUESTS</span></div><div class="panel-body"><div id="pending"><div class="empty">Loading approvals…</div></div></div></div></section>
 <section class="page" id="page-activity"><div class="pagehead"><div><div class="eyebrow">TAMPER-EVIDENT RECORD</div><h1>Activity log</h1><p class="sub">A live, newest-first record of what your agent requested and what SafeHands decided.</p></div><div class="head-actions"><input class="search" id="search" type="search" placeholder="Filter tools or actions…" aria-label="Filter activity"><button class="btn" id="refresh-log">↻ Refresh</button></div></div><div class="panel"><div class="panel-head"><span class="panel-title">Audit events</span><span class="panel-meta">HASH-CHAIN VERIFIED · NEWEST FIRST</span></div><div class="panel-body" id="all-activity"><div class="empty">Loading activity…</div></div></div></section>
 <section class="page" id="page-policy"><div class="pagehead"><div><div class="eyebrow">SCOPED FILE ACCESS</div><h1>Policy & safety</h1><p class="sub">The boundaries your agent must follow for every file operation.</p></div></div><div class="grid"><div class="panel"><div class="panel-head"><span class="panel-title">Allowed locations</span><span class="panel-meta">MOST RESTRICTIVE RULE WINS</span></div><div class="panel-body" id="policy-folders"></div></div><div class="panel"><div class="panel-head"><span class="panel-title">Execution safeguards</span></div><div class="panel-body" id="safety"></div></div></div></section>
-</main></div><div id="toast" role="status" aria-live="polite"></div>
+</main><footer class="brand-footer"><div class="brand-footer-meta"><span>SAFEHANDS / LOCAL MCP SERVER</span><span>POLICY · APPROVAL · AUDIT</span></div><div class="brand-footer-lockup" aria-label="MCP Server"><span class="brand-footer-slash" aria-hidden="true">/</span><span class="brand-footer-word">MCP SERVER</span><span class="brand-footer-slash" aria-hidden="true">/</span></div><div class="brand-footer-bottom"><span>MOKSH&#39;S MCP SERVER</span><span>HUMAN OVERSIGHT BY DESIGN</span></div></footer></div><div id="toast" role="status" aria-live="polite"></div>
 <script>
 const TOKEN=new URLSearchParams(location.search).get('t')||'';const $=id=>document.getElementById(id);let latest=null;let toastTimer;let tools=[];let selectedTool=null;
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
