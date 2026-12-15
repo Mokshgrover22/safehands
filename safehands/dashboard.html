@@ -43,6 +43,43 @@
 @media(max-width:950px){.hero{align-items:flex-start;flex-direction:column}.hero-copy,.hero-right{width:100%;max-width:560px}.hero{min-height:0}}
 @media(max-width:640px){.hero{padding:22px 19px;gap:25px}.hero-title{font-size:37px;letter-spacing:-1.6px}.hero-links{gap:14px;flex-wrap:wrap}.flow-card{padding:14px}.flow-step{grid-template-columns:30px 1fr auto}.flow-step small{font-size:9px}}
 
+
+.story-intro{display:flex;justify-content:space-between;align-items:end;gap:30px;margin:78px 2px 20px;padding-bottom:17px;border-bottom:1px solid var(--line)}
+.story-intro h2{font:600 clamp(25px,3.2vw,39px)/1.12 var(--display);letter-spacing:-1.35px;margin:10px 0 0}
+.story-intro>p{max-width:350px;margin:0 0 2px;color:#9ca594;font-size:12px;line-height:1.7}
+.story-scroll{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(330px,.8fr);gap:clamp(34px,7vw,100px);align-items:start;margin:0 2px 82px}
+.story-visual-wrap{position:sticky;top:92px;align-self:start}
+.story-visual{position:relative;overflow:hidden;border:1px solid #343d2d;border-radius:13px;padding:20px 22px;background:radial-gradient(ellipse at 87% 5%,#91b52b1e,transparent 36%),linear-gradient(145deg,#121711,#0d100d 70%);box-shadow:0 26px 70px #0004}
+.story-visual:after{content:'';position:absolute;width:250px;height:250px;right:-130px;bottom:-170px;border:1px solid #c5fa461c;border-radius:50%;box-shadow:0 0 0 22px #c5fa4606,0 0 0 46px #c5fa4605;pointer-events:none}
+.story-visual-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:13px;border-bottom:1px solid #293025;color:#919b86;font:9px var(--mono);letter-spacing:.7px}
+.story-visual-title{margin:20px 0 17px;font:600 clamp(23px,2.3vw,31px)/1.08 var(--display);letter-spacing:-1px}
+.story-visual-title em{color:var(--lime);font:italic 500 1.04em Georgia,'Times New Roman',serif;letter-spacing:-.7px}
+.story-path{position:relative;padding:0 0 4px 1px}
+.story-node{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 9px;border:1px solid transparent;border-radius:8px;opacity:.57;transition:opacity .35s ease,background .35s ease,border-color .35s ease,transform .35s ease}
+.story-node.is-active{opacity:1;background:#1a2114;border-color:#475637;transform:translateX(4px)}
+.story-node-index{height:27px;width:27px;display:grid;place-items:center;border:1px solid #343c30;border-radius:6px;color:#a0aa95;font:9px var(--mono)}
+.story-node.is-active .story-node-index{color:var(--lime);border-color:#718b3e}
+.story-node-copy b{display:block;font:600 11px var(--display);color:#e5ebdf}
+.story-node-copy small{display:block;margin-top:4px;color:#7d8874;font:9px var(--mono)}
+.story-node-mark{color:#7d8874;font:8px var(--mono);letter-spacing:.5px}
+.story-node.is-active .story-node-mark{color:var(--lime)}
+.story-wire{height:17px;width:1px;margin-left:13px;background:#465437;position:relative;transition:background .35s ease}
+.story-wire.is-active{background:var(--lime);box-shadow:0 0 8px #c5fa4666}
+.story-visual-foot{position:relative;z-index:1;display:flex;justify-content:space-between;gap:12px;margin-top:13px;padding-top:12px;border-top:1px solid #293025;color:#829075;font:8px var(--mono);letter-spacing:.55px}
+.story-visual-foot span:first-child{color:var(--lime)}
+.story-beat{min-height:57vh;display:flex;flex-direction:column;justify-content:center;padding:42px 0;border-bottom:1px solid #ffffff14;opacity:.58;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease}
+.story-beat:first-child{padding-top:20px}
+.story-beat.is-active{opacity:1;transform:translateY(0)}
+.story-beat-number{color:var(--lime);font:10px var(--mono);letter-spacing:.8px}
+.story-beat-number span{margin-left:8px;color:#87917d}
+.story-beat h3{max-width:450px;margin:16px 0 11px;font:600 clamp(24px,2.7vw,34px)/1.12 var(--display);letter-spacing:-1px}
+.story-beat p{max-width:460px;margin:0;color:#a2ab9b;font-size:13px;line-height:1.8}
+.story-note{margin-top:18px;padding:9px 11px;border-left:2px solid #829b49;background:#151a12;color:#c4ceba;font:10px/1.6 var(--mono);width:fit-content;max-width:100%}
+.story-actions{display:flex;align-items:center;gap:17px;margin-top:20px}
+@media(max-width:950px){.story-scroll{grid-template-columns:minmax(0,1fr) minmax(280px,.9fr);gap:28px}.story-visual-wrap{top:82px}.story-visual{padding:16px}.story-node{grid-template-columns:28px minmax(0,1fr) auto;gap:7px}.story-node-copy small{font-size:8px}.story-beat{min-height:52vh}}
+@media(max-width:700px){.story-intro{align-items:flex-start;flex-direction:column;gap:12px;margin-top:55px}.story-intro>p{max-width:500px}.story-scroll{grid-template-columns:1fr;gap:0;margin-bottom:55px}.story-visual-wrap{position:relative;top:auto;margin-bottom:5px}.story-visual{padding:16px 17px}.story-visual-title{font-size:24px;margin:14px 0 10px}.story-node{padding:7px}.story-wire{height:12px}.story-beat{min-height:0;padding:58px 4px;opacity:.7;transform:none}.story-beat:first-child{padding-top:36px}.story-beat.is-active{opacity:1}.story-beat h3{font-size:27px}.story-beat p{font-size:12px}.story-actions{gap:13px;flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.story-node,.story-wire,.story-beat{transition:none}.story-beat{transform:none}}
+
 </style>
 </head>
 <body>
@@ -57,6 +94,23 @@
   <div class="pagehead"><div><div class="eyebrow">SAFEHANDS / YOUR MCP SERVER</div><h1>Moksh&#39;s MCP Server</h1><p class="sub">A clear view of what your agent can do, what needs you, and what just happened.</p></div><div class="head-actions"><button id="mode" class="btn btn-soft">Loading mode…</button><button id="undo" class="btn">Undo last move ↗</button></div></div>
   <div class="hero"><div class="hero-copy"><span class="status-chip"><span class="status-inline"><i class="dot" id="hero-dot"></i> <span id="hero-text">SERVER ONLINE</span></span></span><div class="hero-title">Agent requests.<em>Human control.</em></div><p class="hero-desc">Your agent sends a tool request. SafeHands checks its scope, applies your policy, and records the decision. You stay in charge of anything that needs approval.</p><div class="hero-links"><button class="hero-link-primary" data-goto="tools">Explore tools <span>↗</span></button><button class="hero-link-secondary" data-goto="policy">Review safeguards</button></div></div><div class="hero-right"><div class="flow-card" aria-label="SafeHands request path"><div class="flow-head"><span>SAFEHANDS / REQUEST PATH</span><span class="flow-live"><i></i> LOCAL</span></div><div class="flow-step"><span class="flow-index">01</span><div><b>Agent request</b><small>Tool call + arguments</small></div><span class="flow-tag">IN</span></div><div class="flow-connector"></div><div class="flow-step flow-gate"><span class="flow-index">02</span><div><b>Policy gate</b><small>Scope · dry run · approval</small></div><span class="flow-tag">CHECK</span></div><div class="flow-connector active"></div><div class="flow-step"><span class="flow-index">03</span><div><b>Decision + audit</b><small>Allow · ask · deny</small></div><span class="flow-tag">LOG</span></div><div class="flow-foot"><span>HASH-CHAIN AUDIT</span><strong id="integrity">Checking…</strong></div></div></div></div>
   <div class="metrics"><div class="metric"><div class="metric-top">AWAITING APPROVAL <b>01 / HUMAN</b></div><div class="metric-val" id="metric-pending">—</div></div><div class="metric"><div class="metric-top">RECENT ACTIONS <b>LAST 40</b></div><div class="metric-val" id="metric-activity">—</div></div><div class="metric"><div class="metric-top">FILE ACCESS <b>POLICY</b></div><div class="metric-val" id="metric-roots">—</div></div><div class="metric"><div class="metric-top">EXECUTION MODE <b>GUARDRAIL</b></div><div class="metric-val" id="metric-mode">—</div></div></div>
+  <div class="story-intro"><div><div class="eyebrow">ONE REQUEST / FOUR CHECKPOINTS</div><h2>Scroll through a safer tool call.</h2></div><p>Every agent action follows the same path through SafeHands. The request stays visible; the decision stays yours.</p></div>
+  <div class="story-scroll" id="request-story">
+    <div class="story-visual-wrap"><div class="story-visual"><div class="story-visual-head"><span>SAFEHANDS / CONTROL PATH</span><span class="flow-live"><i></i> LOCAL</span></div><div class="story-visual-title">One operation.<br><em>Clear checkpoints.</em></div>
+      <div class="story-path" aria-label="Request, policy, approval, and audit">
+        <div class="story-node is-active" data-stage="0" aria-current="step"><span class="story-node-index">01</span><span class="story-node-copy"><b>MCP request</b><small>Tool + arguments</small></span><span class="story-node-mark">IN</span></div><div class="story-wire"></div>
+        <div class="story-node" data-stage="1"><span class="story-node-index">02</span><span class="story-node-copy"><b>Policy gate</b><small>Path + execution mode</small></span><span class="story-node-mark">CHECK</span></div><div class="story-wire"></div>
+        <div class="story-node" data-stage="2"><span class="story-node-index">03</span><span class="story-node-copy"><b>Your approval</b><small>Only when a rule asks</small></span><span class="story-node-mark">YOU</span></div><div class="story-wire"></div>
+        <div class="story-node" data-stage="3"><span class="story-node-index">04</span><span class="story-node-copy"><b>Audit + undo</b><small>Decision recorded</small></span><span class="story-node-mark">LOG</span></div>
+      </div><div class="story-visual-foot"><span id="story-state">01 / REQUEST RECEIVED</span><span>HUMAN CONTROL</span></div>
+    </div></div>
+    <div class="story-beats">
+      <article class="story-beat is-active" data-beat="0"><div class="story-beat-number">01 <span>REQUEST</span></div><h3>An agent asks SafeHands to use a tool.</h3><p>The agent sends an MCP tool name and its arguments. The agent does not get direct file access from this dashboard.</p><div class="story-note">A request is a proposal. SafeHands still evaluates it.</div></article>
+      <article class="story-beat" data-beat="1"><div class="story-beat-number">02 <span>POLICY</span></div><h3>The server checks the boundary.</h3><p>SafeHands resolves the requested paths, checks your allowed folders and rate limit, and starts with file changes in dry-run mode.</p><div class="story-note">Paths outside your policy are denied.</div></article>
+      <article class="story-beat" data-beat="2"><div class="story-beat-number">03 <span>YOUR CALL</span></div><h3>Approval waits for you when needed.</h3><p>If a request touches an approval-only folder, it pauses. You can approve that exact request once or deny it from the dashboard.</p><div class="story-note">An agent cannot approve its own request.</div></article>
+      <article class="story-beat" data-beat="3"><div class="story-beat-number">04 <span>RECEIPT</span></div><h3>Every decision leaves a trace.</h3><p>SafeHands records decisions in a tamper-evident audit chain. File moves are journaled so the latest move can be undone.</p><div class="story-note">Review the history in Activity and adjust boundaries in Policy.</div><div class="story-actions"><button class="hero-link-primary" data-goto="activity">Open activity <span>↗</span></button><button class="hero-link-secondary" data-goto="policy">Review policy</button></div></article>
+    </div>
+  </div>
   <div class="grid"><div class="panel"><div class="panel-head"><span class="panel-title">Recent activity</span><button class="btn" data-goto="activity" style="padding:6px 9px;font-size:11px">View all →</button></div><div class="panel-body" id="recent"><div class="empty">Connecting to your local server…</div></div></div><div class="panel"><div class="panel-head"><span class="panel-title">Access boundaries</span><span class="panel-meta">YOUR POLICY</span></div><div class="panel-body" id="folders"><div class="empty">Loading policy…</div></div></div></div>
   <div class="foot">RUNNING ON <span>127.0.0.1</span> · PRIVATE TO THIS DEVICE · REFRESHES EVERY 3 SECONDS</div>
 </section>
@@ -91,6 +145,32 @@ const safety=$('safety');safety.replaceChildren();for(const [k,v] of [['Executio
 }
 async function refresh(){const started=performance.now();try{const s=await api('/api/state');if(s.error)throw Error(s.error);s.latency=Math.round(performance.now()-started);render(s)}catch{setOnline(false);$('integrity').textContent='Offline';$('integrity').style.color='var(--red)';$('recent').replaceChildren(el('div','empty','Cannot reach the dashboard server. Start it with python dashboard.py, then open the link it prints.'))}}
 document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$('page-'+b.dataset.page).classList.add('active')});document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>document.querySelector('[data-page="'+b.dataset.goto+'"]').click());$('undo').onclick=()=>act('/api/undo',{});$('refresh').onclick=refresh;$('refresh-log').onclick=refresh;$('search').oninput=()=>latest&&render(latest);$('tool-search').oninput=renderTools;$('tool-form').onsubmit=runSelectedTool;refresh();loadTools();setInterval(refresh,3000);
+
+(function(){
+ const beats=[...document.querySelectorAll('.story-beat')];
+ const nodes=[...document.querySelectorAll('.story-node')];
+ const wires=[...document.querySelectorAll('.story-wire')];
+ const label=document.getElementById('story-state');
+ if(!beats.length)return;
+ const names=['REQUEST RECEIVED','POLICY CHECK','AWAITING YOUR DECISION','AUDIT RECORDED'];
+ function activate(index){
+  beats.forEach((item,i)=>item.classList.toggle('is-active',i===index));
+  nodes.forEach((item,i)=>{const active=i===index;item.classList.toggle('is-active',active);if(active)item.setAttribute('aria-current','step');else item.removeAttribute('aria-current')});
+  wires.forEach((item,i)=>item.classList.toggle('is-active',i<index));
+  if(label)label.textContent=String(index+1).padStart(2,'0')+' / '+names[index];
+ }
+ activate(0);
+ if('IntersectionObserver' in window){
+  const ratios=new Map();
+  const observer=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>ratios.set(entry.target,entry.isIntersecting?entry.intersectionRatio:0));
+   const active=[...ratios.entries()].filter(([,ratio])=>ratio>0).sort((a,b)=>b[1]-a[1])[0];
+   if(active)activate(Number(active[0].dataset.beat));
+  },{rootMargin:'-36% 0px -36% 0px',threshold:[0,.1,.25,.4]});
+  beats.forEach(item=>observer.observe(item));
+ }
+})();
+
 </script>
 </body>
 </html>
